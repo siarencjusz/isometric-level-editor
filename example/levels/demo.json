@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "name": "demo",
+  "size": [10, 8],
+  "legend": {
+    "b": "brick_wall_ne",
+    "B": "brick_wall_nw",
+    "u": "bush",
+    "c": "crate",
+    "D": "door_ne",
+    "d": "door_nw",
+    "g": "grass",
+    "P": "pillar",
+    "p": "planks",
+    "w": "water"
+  },
+  "layers": {
+    "floor": [
+      "gggggggggg",
+      "gppppppppg",
+      "gppppppppg",
+      "gppppppppg",
+      "gppppppppg",
+      "gppppppppg",
+      "gppppppppg",
+      "wggggggwgg"
+    ],
+    "walls_nw": [
+      "..........",
+      ".B.......B",
+      ".B.......B",
+      ".B.......B",
+      ".d.......B",
+      ".B.......B",
+      ".B.......B",
+      ".........."
+    ],
+    "walls_ne": [
+      "..........",
+      ".bbbDbbbb.",
+      "..........",
+      "..........",
+      "..........",
+      "..........",
+      "..........",
+      ".bbbbbbbb."
+    ],
+    "objects": [
+      "..........",
+      "..........",
+      ".......c..",
+      ".......c..",
+      "..........",
+      "..........",
+      "..u.....P.",
+      ".........."
+    ]
+  },
+  "entities": [
+    {"type": "start", "x": 2, "y": 2},
+    {"type": "waypoint", "x": 5, "y": 3, "order": 1, "wait": 0},
+    {"type": "waypoint", "x": 5, "y": 5, "order": 2, "wait": 1},
+    {"type": "key", "x": 7, "y": 5, "id": "key_1"},
+    {"type": "flag", "x": 3, "y": 5, "name": "saw_crates", "value": 1},
+    {"type": "stop", "x": 4, "y": 0, "next": "after_cellar"}
+  ]
+}

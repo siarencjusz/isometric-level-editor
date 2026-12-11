@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Isometric Level Editor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside id="side">
+    <section>
+      <h2>Level</h2>
+      <div class="row">
+        <select id="levelSelect"></select>
+        <button id="newBtn" title="New level">New</button>
+        <button id="saveBtn" title="Save (Ctrl+S)">Save</button>
+      </div>
+      <div class="row">
+        <label>W <input id="wInput" type="number" min="1" max="128"></label>
+        <label>H <input id="hInput" type="number" min="1" max="128"></label>
+        <button id="resizeBtn">Resize</button>
+      </div>
+      <div class="row">
+        <label>Zoom
+          <select id="zoomSelect"><option>1</option><option selected>2</option><option>3</option></select>
+        </label>
+        <label><input id="gridToggle" type="checkbox" checked> grid</label>
+        <label><input id="doorsToggle" type="checkbox"> doors open</label>
+      </div>
+      <div id="status"></div>
+    </section>
+
+    <section>
+      <h2>Layers</h2>
+      <div id="layers"></div>
+    </section>
+
+    <section>
+      <h2 id="paletteTitle">Palette</h2>
+      <div id="palette"></div>
+    </section>
+
+    <section id="entityPanel" hidden>
+      <h2>Selected entity</h2>
+      <div id="entityProps"></div>
+    </section>
+
+    <section class="help">
+      <b>Left</b> paint / place / select / drag entity<br>
+      <b>Right</b> erase<br>
+      <b>Del</b> delete selected entity · <b>Ctrl+S</b> save<br>
+      <b>1–9</b> switch layer
+    </section>
+  </aside>
+
+  <main id="view"><canvas id="canvas"></canvas></main>
+
+  <script src="/static/editor.js"></script>
+</body>
+</html>

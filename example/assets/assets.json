@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "tile": [64, 32],
+
+  "layers": [
+    { "name": "floor" },
+    { "name": "walls_nw", "edge": "nw" },
+    { "name": "walls_ne", "edge": "ne" },
+    { "name": "objects" }
+  ],
+
+  "sheets": {
+    "terrain": { "file": "terrain.png", "grid": [64, 32] },
+    "walls":   { "file": "walls.png",   "grid": [64, 96] },
+    "props":   { "file": "props.png",   "grid": [64, 96] }
+  },
+
+  "assets": {
+    "grass":         { "layer": "floor",    "sheet": "terrain", "cell": [0, 0] },
+    "stone":         { "layer": "floor",    "sheet": "terrain", "cell": [1, 0] },
+    "planks":        { "layer": "floor",    "sheet": "terrain", "cell": [2, 0] },
+    "water":         { "layer": "floor",    "sheet": "terrain", "cell": [3, 0], "tags": ["blocking"] },
+
+    "brick_wall_ne": { "layer": "walls_ne", "sheet": "walls", "cell": [0, 0], "tags": ["blocking"] },
+    "brick_wall_nw": { "layer": "walls_nw", "sheet": "walls", "cell": [1, 0], "tags": ["blocking"] },
+    "stone_wall_ne": { "layer": "walls_ne", "sheet": "walls", "cell": [2, 0], "tags": ["blocking"] },
+    "stone_wall_nw": { "layer": "walls_nw", "sheet": "walls", "cell": [3, 0], "tags": ["blocking"] },
+    "door_ne":       { "layer": "walls_ne", "sheet": "walls", "tags": ["door"],
+                       "states": { "closed": { "cell": [0, 1] }, "open": { "cell": [1, 1] } } },
+    "door_nw":       { "layer": "walls_nw", "sheet": "walls", "tags": ["door"],
+                       "states": { "closed": { "cell": [2, 1] }, "open": { "cell": [3, 1] } } },
+
+    "crate":         { "layer": "objects",  "sheet": "props", "cell": [0, 0], "tags": ["blocking"] },
+    "bush":          { "layer": "objects",  "sheet": "props", "rect": [64, 0, 64, 96] },
+    "pillar":        { "layer": "objects",  "file": "pillar.png", "anchor": [32, 96], "tags": ["blocking"] }
+  },
+
+  "entities": {
+    "start":    { "color": "#2e7d32", "label": "S", "unique": true, "props": {} },
+    "stop":     { "color": "#c62828", "label": "E", "props": { "next": "" } },
+    "waypoint": { "color": "#1565c0", "label": "W", "props": { "order": 1, "wait": 0 }, "auto_increment": "order" },
+    "key":      { "color": "#f9a825", "label": "K", "props": { "id": "key_1" } },
+    "flag":     { "color": "#8e24aa", "label": "F", "props": { "name": "flag_1", "value": 1 } }
+  }
+}
