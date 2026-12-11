@@ -15,7 +15,7 @@ const S = {
   manifest: null, levels: [], images: {}, tw: 64, th: 32,
   level: null,           // {name, width, height, layers: {name: [[assetId|null]]}, entities: [], legend: {}}
   activeLayer: null, brush: {}, entityType: null, selected: null,
-  hidden: new Set(), hover: null, painting: 0, dragging: null,
+  hidden: new Set(), hover: null, painting: 0, dragging: null, pan: null, space: false,
   dirty: false, zoom: 2, grid: true, doorsOpen: false,
   layerDefs: [],         // [{name, edge?: "ne"|"nw"}] from the manifest
 };
@@ -565,7 +565,14 @@ function canvasPoint(ev) {
 
 function bindEvents() {
   canvas.addEventListener("contextmenu", (ev) => ev.preventDefault());
+  const view = $("view");
   canvas.addEventListener("mousedown", (ev) => {
+    if (ev.button === 1 || (ev.button === 0 && S.space)) {   // pan: middle drag or Space+drag
+      ev.preventDefault();
+      S.pan = { x: ev.clientX, y: ev.clientY, left: view.scrollLeft, top: view.scrollTop };
+      canvas.style.cursor = "grabbing";
+      return;
+    }
     S.painting = ev.button === 2 ? 2 : ev.button === 0 ? 1 : 0;
     if (S.painting) applyAt(canvasPoint(ev), S.painting, true);
     draw();
@@ -578,11 +585,30 @@ function bindEvents() {
     if (changed) draw();
   });
   canvas.addEventListener("mouseleave", () => { S.hover = null; draw(); });
-  window.addEventListener("mouseup", () => { S.painting = 0; S.dragging = null; });
+  window.addEventListener("mousemove", (ev) => {
+    if (!S.pan) return;
+    view.scrollLeft = S.pan.left - (ev.clientX - S.pan.x);
+    view.scrollTop = S.pan.top - (ev.clientY - S.pan.y);
+  });
+  window.addEventListener("mouseup", () => {
+    S.painting = 0;
+    S.dragging = null;
+    S.pan = null;
+    canvas.style.cursor = S.space ? "grab" : "";
+  });
+  window.addEventListener("keyup", (ev) => {
+    if (ev.code === "Space") { S.space = false; if (!S.pan) canvas.style.cursor = ""; }
+  });
 
   window.addEventListener("keydown", (ev) => {
     if ((ev.ctrlKey || ev.metaKey) && ev.key === "s") { ev.preventDefault(); save(); return; }
     if (ev.target.matches("input, select, textarea")) return;
+    if (ev.code === "Space") {
+      ev.preventDefault();   // don't scroll the page
+      S.space = true;
+      if (!S.pan) canvas.style.cursor = "grab";
+      return;
+    }
     if (ev.key === "Delete" || ev.key === "Backspace") deleteSelected();
     const n = Number(ev.key);
     const all = [...layerNames(), ENTITIES];

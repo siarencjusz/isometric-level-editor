@@ -13,6 +13,7 @@ import json
 import mimetypes
 import re
 import sys
+import threading
 import urllib.parse
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -153,9 +154,10 @@ def main(argv=None) -> None:
 
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     url = f"http://127.0.0.1:{args.port}/"
-    print(f"assets: {Handler.assets_dir}\nlevels: {Handler.levels_dir}\neditor: {url}")
+    print(f"assets: {Handler.assets_dir}\nlevels: {Handler.levels_dir}\neditor: {url}", flush=True)
     if args.open:
-        webbrowser.open(url)
+        # In a thread: on some systems (WSL, xdg-open) the launcher blocks.
+        threading.Thread(target=webbrowser.open, args=(url,), daemon=True).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -13,7 +13,7 @@ writes plain JSON files that the game loads with `renpy/isolevel.py`.
 ## Quick start
 
 ```bash
-python editor/server.py --open          # uses example/assets and example/levels
+./start.sh                              # uses example/assets and example/levels, opens the browser
 python -m unittest discover tests       # check level files and the loader
 ```
 
@@ -21,7 +21,7 @@ To use it with your game, point the server at folders inside the Ren'Py project,
 writes straight to where the game reads:
 
 ```bash
-python editor/server.py --assets ../my-game/game/levels --levels ../my-game/game/levels
+./start.sh --assets ../my-game/game/levels --levels ../my-game/game/levels
 ```
 
 ### Controls
@@ -30,6 +30,7 @@ python editor/server.py --assets ../my-game/game/levels --levels ../my-game/game
 |---|---|
 | Left click / drag | Paint the selected asset · place / select / drag an entity |
 | Right click / drag | Erase · delete an entity |
+| Middle drag / Space + drag | Pan (mouse wheel scrolls, Shift+wheel scrolls sideways) |
 | `1`–`9` | Switch layer |
 | `Del` | Delete the selected entity |
 | `Ctrl+S` | Save |
@@ -195,3 +196,7 @@ tools/make_sample_assets.py   regenerates the placeholder PNGs
 tools/render_level.py     renders a level to PNG without a browser
 tests/                    python -m unittest discover tests
 ```
+
+## License
+
+[MIT](LICENSE)
